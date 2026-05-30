@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>Birthday Wishes — Happy Birthday Mary</title>
+  <style>
+/* SHARED STYLES ACROSS ALL PAGES */
+:root {
+  --gold: #D4AF37;
+  --gold-light: #F5D97A;
+  --gold-dark: #9A7D0A;
+  --black: #0A0A0A;
+  --deep: #111111;
+  --soft-white: #FAF7F0;
+  --text-muted: #888;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--black);
+  color: var(--soft-white);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.2rem 2rem;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212,175,55,0.1);
+}
+nav a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+nav a:hover, nav a.active {
+  color: var(--gold);
+  border-color: rgba(212,175,55,0.3);
+  background: rgba(212,175,55,0.05);
+}
+
+/* PARTICLES */
+#particles {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.particle {
+  position: absolute; width: 3px; height: 3px;
+  background: var(--gold); border-radius: 50%;
+  opacity: 0; animation: float linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.2; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+/* PAGE TRANSITIONS */
+.page-content {
+  opacity: 0;
+  animation: pageIn 0.8s ease forwards 0.1s;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* REVEAL ON SCROLL */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: all 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* SECTION LABEL */
+.section-label {
+  font-size: 0.78rem; letter-spacing: 0.4em;
+  color: var(--gold); text-transform: uppercase;
+  text-align: center; margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  text-align: center; margin-bottom: 3rem;
+}
+.divider {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 2.5rem auto;
+}
+
+/* PAGE WRAPPER */
+.page-wrapper {
+  padding-top: 80px;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* FOOTER NAV */
+.bottom-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3rem 2rem;
+  border-top: 1px solid rgba(212,175,55,0.1);
+  margin-top: 4rem;
+  flex-wrap: wrap;
+}
+.btn-nav {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  padding: 0.7rem 2rem;
+  border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+.btn-nav:hover {
+  background: rgba(212,175,55,0.1);
+  border-color: var(--gold);
+}
+
+    .wishes-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 7rem 2rem 4rem;
+      position: relative; z-index: 1;
+    }
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+    .wish-card {
+      border: 1px solid rgba(212,175,55,0.15);
+      padding: 2.5rem 2rem;
+      border-radius: 4px;
+      text-align: center;
+      background: rgba(212,175,55,0.02);
+      transition: all 0.4s ease;
+      backdrop-filter: blur(4px);
+    }
+    .wish-card:hover {
+      border-color: rgba(212,175,55,0.45);
+      background: rgba(212,175,55,0.06);
+      transform: translateY(-5px);
+    }
+    .wish-icon { font-size: 2.5rem; margin-bottom: 1.2rem; display: block; }
+    .wish-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .wish-desc {
+      font-size: 0.98rem; color: var(--text-muted);
+      line-height: 1.8; font-weight: 300;
+    }
+
+    /* BIG CLOSING */
+    .closing {
+      text-align: center;
+      padding: 5rem 2rem 2rem;
+      position: relative; z-index: 1;
+    }
+    .closing-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1;
+    }
+    .closing-sub {
+      margin-top: 1.2rem;
+      font-size: 0.85rem; letter-spacing: 0.35em;
+      color: var(--text-muted); text-transform: uppercase;
+    }
+    .closing-emoji {
+      font-size: 3rem; margin-top: 1.5rem; display: block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+  /* MUSIC PLAYER */
+  #music-player {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 50px;
+    padding: 0.5rem 1rem 0.5rem 0.5rem;
+    transition: all 0.3s ease;
+  }
+  #music-player:hover {
+    border-color: rgba(212,175,55,0.7);
+    background: rgba(20,20,20,0.95);
+  }
+  #music-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,175,55,0.5);
+    background: rgba(212,175,55,0.1);
+    color: var(--gold);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+  #music-btn:hover {
+    background: rgba(212,175,55,0.25);
+    border-color: var(--gold);
+  }
+  #music-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  #music-icon {
+    animation: spin-note 2s linear infinite;
+    display: inline-block;
+  }
+  #music-icon.paused { animation: none; }
+  @keyframes spin-note {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(15deg); }
+    75% { transform: rotate(-15deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+  <nav>
+  <a href="index.html" id="nav-home">Home</a>
+  <a href="memories.html" id="nav-memories">Memories</a>
+  <a href="message.html" id="nav-message">Message</a>
+  <a href="wishes.html" id="nav-wishes">Wishes</a>
+</nav>
+  <div class="page-wrapper page-content">
+    <div class="wishes-wrapper">
+      <p class="section-label reveal">✦ My Wishes For You ✦</p>
+      <h1 class="section-title reveal">May This Year Bring You</h1>
+      <div class="divider reveal"></div>
+
+      <div class="wishes-grid">
+        <div class="wish-card reveal">
+          <span class="wish-icon">🌟</span>
+          <h3 class="wish-title">Endless Joy</h3>
+          <p class="wish-desc">May every single day overflow with laughter, brightness, and moments that make your heart completely full.</p>
+        </div>
+        <div class="wish-card reveal" style="transition-delay:0.15s">
+          <span class="wish-icon">🎓</span>
+          <h3 class="wish-title">Academic Greatness</h3>
+          <p class="wish-desc">You are already brilliant — may this year be the one where the whole world truly gets to see it.</p>
+        </div>
+        <div class="wish-card reveal" style="transition-delay:0.3s">
+          <span class="wish-icon">💫</span>
+          <h3 class="wish-title">New Adventures</h3>
+          <p class="wish-desc">May new doors open, unexpected experiences find you, and every adventure be better than the last.</p>
+        </div>
+        <div class="wish-card reveal" style="transition-delay:0.45s">
+          <span class="wish-icon">🌸</span>
+          <h3 class="wish-title">Good Health</h3>
+          <p class="wish-desc">May your body and mind stay strong, vibrant, and full of energy for everything life has in store for you.</p>
+        </div>
+        <div class="wish-card reveal" style="transition-delay:0.6s">
+          <span class="wish-icon">💛</span>
+          <h3 class="wish-title">True Friendships</h3>
+          <p class="wish-desc">May you always be surrounded by people who see your worth, celebrate you, and love you genuinely.</p>
+        </div>
+        <div class="wish-card reveal" style="transition-delay:0.75s">
+          <span class="wish-icon">🚀</span>
+          <h3 class="wish-title">Big Dreams</h3>
+          <p class="wish-desc">May every dream you carry in your heart find its wings this year and carry you somewhere beautiful.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing">
+      <div class="divider reveal"></div>
+      <h2 class="closing-name reveal">Happy Birthday, Mary</h2>
+      <p class="closing-sub reveal"> • Made With Love & Warmth</p>
+      <p class="closing-sub reveal"> • Enjoy Your Special Day.</p>
+      <span class="closing-emoji reveal">🎂</span>
+    </div>
+
+    <div class="bottom-nav">
+      <a href="message.html" class="btn-nav">← Message</a>
+      <a href="index.html" class="btn-nav">Back to Home ✦</a>
+    </div>
+  </div>
+  <script>
+    document.getElementById('nav-wishes').classList.add('active');
+    
+const pc = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (8 + Math.random() * 12) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+  pc.appendChild(p);
+}
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+reveals.forEach(r => obs.observe(r));
+
+  
+  // MUSIC PLAYER
+  const audio = document.getElementById('bg-music');
+  const icon = document.getElementById('music-icon');
+  let playing = false;
+
+  function toggleMusic() {
+    if (playing) {
+      audio.pause();
+      icon.textContent = '♪';
+      icon.classList.add('paused');
+      playing = false;
+    } else {
+      audio.play().catch(() => {});
+      icon.textContent = '■';
+      icon.classList.remove('paused');
+      playing = true;
+    }
+  }
+
+  // Auto-play on first user interaction
+  document.addEventListener('click', function autoPlay() {
+    if (!playing) {
+      audio.play().then(() => {
+        icon.textContent = '■';
+        icon.classList.remove('paused');
+        playing = true;
+      }).catch(() => {});
+    }
+    document.removeEventListener('click', autoPlay);
+  }, { once: true });
+
+  </script>
+
+  <!-- MUSIC PLAYER -->
+  <div id="music-player">
+    <audio id="bg-music" loop>
+      <!-- TO ADD YOUR SONG: replace "your-song.mp3" with your actual audio file name -->
+      <source src="all-of-me.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn" onclick="toggleMusic()" title="Toggle Music">
+      <span id="music-icon">♪</span>
+    </button>
+    <span id="music-label">All of Me</span>
+  </div>
+
+</body>
+</html>
