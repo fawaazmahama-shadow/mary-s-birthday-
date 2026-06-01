@@ -213,62 +213,8 @@ nav a:hover, nav a.active {
       font-size: 1.15rem; line-height: 1.9; color: rgba(250,247,240,0.75);
       font-weight: 300; font-style: italic;
     }
+</style>
 
-  /* MUSIC PLAYER */
-  #music-player {
-    position: fixed;
-    bottom: 2rem; right: 2rem;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: rgba(10,10,10,0.85);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(212,175,55,0.3);
-    border-radius: 50px;
-    padding: 0.5rem 1rem 0.5rem 0.5rem;
-    transition: all 0.3s ease;
-  }
-  #music-player:hover {
-    border-color: rgba(212,175,55,0.7);
-    background: rgba(20,20,20,0.95);
-  }
-  #music-btn {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    border: 1px solid rgba(212,175,55,0.5);
-    background: rgba(212,175,55,0.1);
-    color: var(--gold);
-    font-size: 1rem;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-  }
-  #music-btn:hover {
-    background: rgba(212,175,55,0.25);
-    border-color: var(--gold);
-  }
-  #music-label {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.15em;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-  #music-icon {
-    animation: spin-note 2s linear infinite;
-    display: inline-block;
-  }
-  #music-icon.paused { animation: none; }
-  @keyframes spin-note {
-    0% { transform: rotate(0deg); }
-    25% { transform: rotate(15deg); }
-    75% { transform: rotate(-15deg); }
-    100% { transform: rotate(0deg); }
-  }
-
-  </style>
 </head>
 <body>
   <div id="particles"></div>
@@ -333,52 +279,7 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.15 });
 reveals.forEach(r => obs.observe(r));
-
-  
-  // MUSIC PLAYER
-  const audio = document.getElementById('bg-music');
-  const icon = document.getElementById('music-icon');
-  let playing = false;
-
-  function toggleMusic() {
-    if (playing) {
-      audio.pause();
-      icon.textContent = '♪';
-      icon.classList.add('paused');
-      playing = false;
-    } else {
-      audio.play().catch(() => {});
-      icon.textContent = '■';
-      icon.classList.remove('paused');
-      playing = true;
-    }
-  }
-
-  // Auto-play on first user interaction
-  document.addEventListener('click', function autoPlay() {
-    if (!playing) {
-      audio.play().then(() => {
-        icon.textContent = '■';
-        icon.classList.remove('paused');
-        playing = true;
-      }).catch(() => {});
-    }
-    document.removeEventListener('click', autoPlay);
-  }, { once: true });
-
-  </script>
-
-  <!-- MUSIC PLAYER -->
-  <div id="music-player">
-    <audio id="bg-music" loop>
-      <!-- TO ADD YOUR SONG: replace "your-song.mp3" with your actual audio file name -->
-      <source src="all-of-me.mp3" type="audio/mpeg">
-    </audio>
-    <button id="music-btn" onclick="toggleMusic()" title="Toggle Music">
-      <span id="music-icon">♪</span>
-    </button>
-    <span id="music-label">All of Me</span>
-  </div>
+</script>
 
 </body>
 </html>
